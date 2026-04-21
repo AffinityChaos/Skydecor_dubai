@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+
+@theme {
+    --color-black: #1e1b1d;
+    --color-gray: #2d2d2d;
+    --color-blue: #3e91b7;
+    --color-lightest-blue: #84c5d9;
+    --color-lighter-blue: #73b7d1;
+    --color-light-blue: #64abc7;
+    --color-darkest-blue: #005c91;
+    --color-darker-blue: #1f6998;
+    --color-dark-blue: #2a79a2;
+    --color-gradient-main: linear-gradient(-180deg, #005c91 0%, #2a79a2 100%);
+
+    --breakpoint-xs: 30rem;
+    /* 480px */
+    --breakpoint-sm: 40rem;
+    /* 640px */
+    --breakpoint-md: 48rem;
+    /* 768px */
+    --breakpoint-lg: 64rem;
+    /* 1024px */
+    --breakpoint-xl: 80rem;
+    /* 1280px â€” customized */
+    --breakpoint-2xl: 90rem;
+    /* 1470px */
+    --breakpoint-3xl: 96rem;
+    /* 1536px */
+    --breakpoint-4xl: 106.875rem;
+    /* 1710px - large laptop */
+}
+
+.montserrat{
+  font-family: "Montserrat", sans-serif;
+}
+body{
+    font-family: "Montserrat", sans-serif;
+}
+
+.bg-gradient-main{
+    background: linear-gradient(-180deg, #2a79a2 0%, #64abc7 100%);
+}
+
+.bg-gradient-secondary{
+    background: linear-gradient(135deg, #1f6998 0%, #3e91b7 100%);
+}
+
+.bg-gradient-tertiary{
+    background: linear-gradient(135deg, #64abc7 0%, #84c5d9 100%);
+}
+
+.trending-swiper .swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+.trending-swiper::before,
+.trending-swiper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.trending-swiper::before {
+  left: 0;
+  background: linear-gradient(to right, #ffffff 0%, transparent 100%);
+}
+
+.trending-swiper::after {
+  right: 0;
+  background: linear-gradient(to left, #ffffff 0%, transparent 100%);
+}
+
+
+/* 1. Hide text initially so it doesn't flicker before GSAP loads */
+[data-gsap="hero-title"], 
+[data-gsap="hero-cta"] {
+    visibility: hidden;
+}
+
+/* 2. The 'Mask' for the sliding text effect */
+.overflow-hidden {
+  overflow: hidden !important;
+  display: block;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
+  /* Space for letters like 'g' or 'y' */
+  margin-bottom: -0.1em;
+}
+.tab-btn.active{
+  background-color: var(--color-lighter-blue);
+}
+
+/* Active Tab Style */
+.tab-btn.active {
+    background-color: rgba(0, 92, 145, 0.3); /* Subtle blue tint */
+    border-color: #005c91;
+    color: #fff;
+    box-shadow: inset 0 0 10px rgba(0, 92, 145, 0.2);
+}
+
+/* Ensure the grid doesn't jump when items are removed */
+.inspiration-grid {
+    min-height: 400px; /* Prevents footer jumping up when grid is empty */
+    align-items: start;
+}
+
+/* Hide helper */
+.hidden {
+    display: none !important;
+}
+
+.js-thumb.active{
+  border:1px solid #005c91;
+  box-shadow: 0 0 10px rgba(0, 92, 145, 0.9);
+}

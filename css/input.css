@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 
@@ -31,85 +30,60 @@
     --breakpoint-4xl: 106.875rem;
     /* 1710px - large laptop */
 }
-
-.montserrat{
-  font-family: "Montserrat", sans-serif;
+.h1,h2{
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
-body{
+.font-playfair{
+  font-family: "Playfair Display", serif;
+
+}
+body {
     font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    
+}
+/* Premium paper texture background */
+.bg-paper {
+  background-color: #faf7f4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+.bg-gradient {
+    /* background: linear-gradient(180deg,
+            #ddccbb 0%,
+            #e9dbcf 60%,
+            #f4ede6 100%); */
+    background: linear-gradient(135deg,#C8A24A 0%,#E7D8B1 45%,#C8A24A 100%);
+}
+.btn-gradient{
+    background: linear-gradient(135deg, #a57f49 0%,#c19a62 45%,#d3b27b 100%)
 }
 
-.bg-gradient-main{
-    background: linear-gradient(-180deg, #2a79a2 0%, #64abc7 100%);
+.btn-gradient:hover{
+    background: linear-gradient(135deg,#C8A24A 0%,#E7D8B1 45%,#C8A24A 100%);
+}
+.img-before {
+  position: relative;
 }
 
-.bg-gradient-secondary{
-    background: linear-gradient(135deg, #1f6998 0%, #3e91b7 100%);
-}
-
-.bg-gradient-tertiary{
-    background: linear-gradient(135deg, #64abc7 0%, #84c5d9 100%);
-}
-
-.trending-swiper .swiper-wrapper {
-  transition-timing-function: linear !important;
-}
-.trending-swiper::before,
-.trending-swiper::after {
-  content: "";
+.img-before::before {
+  content: '';
   position: absolute;
   top: 0;
-  width: 80px;
-  height: 100%;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.trending-swiper::before {
   left: 0;
-  background: linear-gradient(to right, #ffffff 0%, transparent 100%);
+  height: 100%;
+  width: 20%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0)
+  );
 }
 
-.trending-swiper::after {
-  right: 0;
-  background: linear-gradient(to left, #ffffff 0%, transparent 100%);
-}
 
 
-/* 1. Hide text initially so it doesn't flicker before GSAP loads */
-[data-gsap="hero-title"], 
-[data-gsap="hero-cta"] {
-    visibility: hidden;
-}
 
-/* 2. The 'Mask' for the sliding text effect */
-.overflow-hidden {
-  overflow: hidden !important;
-  display: block;
-  vertical-align: bottom;
-  padding-bottom: 0.1em;
-  /* Space for letters like 'g' or 'y' */
-  margin-bottom: -0.1em;
-}
-.tab-btn.active{
-  background-color: var(--color-lighter-blue);
-}
-
-/* Active Tab Style */
-.tab-btn.active {
-    background-color: rgba(0, 92, 145, 0.3); /* Subtle blue tint */
-    border-color: #005c91;
-    color: #fff;
-    box-shadow: inset 0 0 10px rgba(0, 92, 145, 0.2);
-}
-
-/* Ensure the grid doesn't jump when items are removed */
-.inspiration-grid {
-    min-height: 400px; /* Prevents footer jumping up when grid is empty */
-    align-items: start;
-}
-
-/* Hide helper */
-.hidden {
-    display: none !important;
-}
